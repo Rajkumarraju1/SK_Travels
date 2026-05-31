@@ -1,0 +1,24 @@
+{
+  "short_name": "SK Travels",
+  "name": "SK Travels Premium Luxury Travels",
+  "description": "Safe, Comfortable, and Reliable travel services in Nellore and across Andhra Pradesh.",
+  "icons": [
+    {
+      "src": "logo192.png",
+      "type": "image/png",
+      "sizes": "192x192",
+      "purpose": "any maskable"
+    },
+    {
+      "src": "logo512.png",
+      "type": "image/png",
+      "sizes": "512x512",
+      "purpose": "any maskable"
+    }
+  ],
+  "start_url": ".",
+  "background_color": "#0D0D0D",
+  "theme_color": "#0D0D0D",
+  "display": "standalone",
+  "orientation": "portrait"
+}
