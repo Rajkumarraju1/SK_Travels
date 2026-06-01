@@ -26,8 +26,11 @@ export const calculatorRates = {
   config: {
     primaryPhone: "+918309560579",
     whatsappPhone: "918309560579",
+    secondaryPhone: "+918096223635",
+    secondaryWhatsappPhone: "918096223635",
     siteUrl: "https://travels.mywebutils.online"
   }
+
 };
 
 /**

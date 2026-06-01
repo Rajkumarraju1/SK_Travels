@@ -1,6 +1,6 @@
 import React from 'react';
 import { useLanguage } from '../context/LanguageContext';
-import { Plane, Compass, Navigation, Heart, CheckCircle2, MessageCircle } from 'lucide-react';
+import { Plane, Compass, Navigation, Heart, Users, Building, CheckCircle2, MessageCircle } from 'lucide-react';
 import { calculatorRates } from '../data/calculatorRates';
 
 const Packages = () => {
@@ -10,42 +10,50 @@ const Packages = () => {
     {
       id: 'airport',
       nameKey: 'pkgAirportName',
-      priceKey: 'pkgAirportPrice',
       descKey: 'pkgAirportDetails',
-      rateTypeKey: 'pkgFlatRate',
       icon: <Plane className="w-6 h-6 text-[#D4AF37]" />,
-      benefits: ['Nellore to Chennai Flat-Rate', 'Tolls & State permit support', '24/7 drop schedules available', 'Generous luggage allocation'],
-      whatsappTemplate: 'Hello SK Travels, I would like to book the Airport Transfer package (Nellore to Chennai Airport Drop).'
+      benefits: ['Nellore to Airport transfers', '24/7 punctual pickup schedules', 'Comfortable White Ertiga', 'Stress-free luggage handling'],
+      whatsappTemplate: 'Hello SK Travels, I would like to get a fare quote for my Airport Pickup & Drop trip.'
     },
     {
       id: 'local',
       nameKey: 'pkgLocalName',
-      priceKey: 'pkgLocalPrice',
       descKey: 'pkgLocalDetails',
-      rateTypeKey: 'pkgFlatRate',
       icon: <Navigation className="w-6 h-6 text-[#D4AF37]" />,
-      benefits: ['8 Hours / 80 Kilometers capacity', 'Spotless, air conditioned Ertiga', 'Perfect for local events & shops', 'Owner-driver navigation ease'],
-      whatsappTemplate: 'Hello SK Travels, I would like to book the Nellore Local Ride package (Full Day 8 Hours / 80 Kilometers).'
+      benefits: ['Full day local town packages', 'Spotless, sanitized AC cabin', 'Ideal for family events & shopping', 'Owner-driver navigation ease'],
+      whatsappTemplate: 'Hello SK Travels, I would like to get a fare quote for my Local City Ride.'
     },
     {
       id: 'outstation',
       nameKey: 'pkgOutstationName',
-      priceKey: 'pkgOutstationPrice',
       descKey: 'pkgOutstationDetails',
-      rateTypeKey: 'pkgPerKm',
       icon: <Compass className="w-6 h-6 text-[#D4AF37]" />,
-      benefits: ['Flexible round-trip packages', 'Spacious cabin for 6 passengers', 'Experienced interstate highway driving', 'Flexible rest breaks on demand'],
-      whatsappTemplate: 'Hello SK Travels, I would like to book an Outstation Trip (Standard per kilometer billing).'
+      benefits: ['Flexible intercity round-trips', '6 passenger spacious seating', 'Safe interstate highway driving', 'Flexible rest breaks on demand'],
+      whatsappTemplate: 'Hello SK Travels, I would like to get a fare quote for my Outstation Trip.'
+    },
+    {
+      id: 'family',
+      nameKey: 'pkgFamilyName',
+      descKey: 'pkgFamilyDetails',
+      icon: <Users className="w-6 h-6 text-[#D4AF37]" />,
+      benefits: ['Generous 7-seater space', 'Safe, comfortable driving speeds', 'Perfect for tours & holidays', 'Odor-free, fresh cabin air'],
+      whatsappTemplate: 'Hello SK Travels, I would like to get a fare quote for my Family Tour & Holiday trip.'
+    },
+    {
+      id: 'corporate',
+      nameKey: 'pkgCorporateName',
+      descKey: 'pkgCorporateDetails',
+      icon: <Building className="w-6 h-6 text-[#D4AF37]" />,
+      benefits: ['Strict schedule adherence', 'Polite, professional operator', 'Comfortable business class feel', 'Corporate billing options ready'],
+      whatsappTemplate: 'Hello SK Travels, I would like to get a fare quote for my Corporate Travel requirements.'
     },
     {
       id: 'wedding',
       nameKey: 'pkgWeddingName',
-      priceKey: 'pkgWeddingPrice',
       descKey: 'pkgWeddingDetails',
-      rateTypeKey: 'pkgCustomRate',
       icon: <Heart className="w-6 h-6 text-[#D4AF37]" />,
-      benefits: ['Dedicated vehicle for special day', 'Elegant flower decoration options', 'Multiple stop guest transport', 'Priority booking schedule block'],
-      whatsappTemplate: 'Hello SK Travels, I would like to inquire about Wedding/Special Event transportation rates.'
+      benefits: ['Premium wedding transport block', 'Decorated vehicle custom options', 'Multiple guest stop schedules', 'Priority booking dates lock'],
+      whatsappTemplate: 'Hello SK Travels, I would like to get a fare quote for my Wedding & Event transportation.'
     }
   ];
 
@@ -74,7 +82,7 @@ const Packages = () => {
         </div>
 
         {/* Packages Grid */}
-        <div className="grid grid-cols-1 md:grid-cols-2 xl:grid-cols-4 gap-8">
+        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
           {packagesData.map((pkg) => (
             <div
               key={pkg.id}
@@ -84,13 +92,13 @@ const Packages = () => {
               <div className="absolute -top-10 -right-10 w-24 h-24 rounded-full bg-[#D4AF37]/5 blur-xl group-hover:bg-[#D4AF37]/10 transition-colors pointer-events-none" />
 
               <div>
-                {/* Header Icon & Title */}
+                {/* Header Icon */}
                 <div className="flex items-center justify-between mb-6">
                   <div className="p-3 rounded-xl bg-white/[0.03] border border-white/5 flex items-center justify-center">
                     {pkg.icon}
                   </div>
-                  <span className="text-[9px] font-extrabold tracking-wider bg-[#D4AF37]/10 text-[#D4AF37] px-2 py-0.5 rounded uppercase">
-                    {t(pkg.rateTypeKey)}
+                  <span className="text-[8px] font-extrabold tracking-widest text-[#D4AF37]/60 group-hover:text-[#D4AF37] transition-colors uppercase">
+                    Ertiga MPV
                   </span>
                 </div>
 
@@ -115,24 +123,14 @@ const Packages = () => {
                 </ul>
               </div>
 
-              {/* Pricing section and CTAs */}
-              <div className="mt-auto">
-                <div className="flex flex-col gap-0.5 mb-6 text-left">
-                  <span className="text-[9px] uppercase tracking-wider text-gray-600 font-bold">
-                    {t('pkgStartingFrom')}
-                  </span>
-                  <span className="font-serif font-black text-3xl text-white">
-                    {t(pkg.priceKey)}
-                  </span>
-                </div>
-
-                {/* Direct Booking CTA */}
+              {/* Inquiry Action */}
+              <div className="mt-auto pt-4">
                 <button
                   onClick={() => handleBookPackage(pkg.whatsappTemplate)}
-                  className="w-full py-3 px-4 rounded-xl flex items-center justify-center gap-2 border border-[#D4AF37]/45 text-[#D4AF37] font-sans text-xs font-black uppercase tracking-wider bg-transparent group-hover:bg-gradient-to-r group-hover:from-[#D4AF37] group-hover:to-[#AA7C11] group-hover:text-black group-hover:border-transparent transition-all duration-300"
+                  className="w-full py-3.5 px-4 rounded-xl flex items-center justify-center gap-2 border border-[#D4AF37]/45 text-[#D4AF37] font-sans text-xs font-black uppercase tracking-wider bg-[#D4AF37]/5 group-hover:bg-gradient-to-r group-hover:from-[#D4AF37] group-hover:to-[#AA7C11] group-hover:text-black group-hover:border-transparent transition-all duration-300 shadow-md"
                 >
-                  <MessageCircle className="w-3.5 h-3.5" fill="currentColor" />
-                  <span>{t('btnBookPackage')}</span>
+                  <MessageCircle className="w-4 h-4" fill="currentColor" />
+                  <span>{t('btnGetFareQuote')}</span>
                 </button>
               </div>
             </div>

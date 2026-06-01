@@ -15,16 +15,19 @@ export const translations = {
     btnBookWhatsApp: "Book on WhatsApp",
     btnCallNow: "Call Now",
     btnInquireNow: "Inquire Now",
-    btnGetEstimate: "Get Free Estimate",
+    btnGetEstimate: "Get Custom Quote",
     btnBookPackage: "Book Package",
+    btnGetFareQuote: "Get Fare Quote",
 
     // Common labels
     primaryContact: "Primary Contact",
-    emergencyContact: "Emergency Contact",
-    emergencyPlaceholder: "Secondary contact details to be added soon",
+    secondaryContact: "Secondary Contact",
+    emergencyContact: "Secondary Contact",
+    emergencyPlaceholder: "Secondary contact details",
     ownerLabel: "Owner & Operator",
     addressLabel: "Address",
     addressValue: "Nellore, Andhra Pradesh, India",
+
 
     // Hero Section
     heroTitle: "SK Travels",
@@ -65,23 +68,20 @@ export const translations = {
 
     // Packages Section
     packagesTitle: "Popular Travel Packages",
-    packagesSubtitle: "Transparent and budget-friendly pricing options for regular travel routes",
-    pkgStartingFrom: "Starting from",
-    pkgFlatRate: "Flat Package Rate",
-    pkgPerKm: "per kilometer rate",
-    pkgCustomRate: "Custom Pricing based on event",
-    pkgAirportName: "Airport Transfers",
-    pkgAirportPrice: "₹2,999",
-    pkgAirportDetails: "Flat rate drop to/from Chennai Airport, including clean vehicle and toll support guidance.",
-    pkgLocalName: "Nellore Local Ride",
-    pkgLocalPrice: "₹2,499",
-    pkgLocalDetails: "Full day local package valid up to 8 Hours or 80 Kilometers. Extra hours/kms charged normally.",
-    pkgOutstationName: "Outstation Journeys",
-    pkgOutstationPrice: "₹13",
-    pkgOutstationDetails: "Flexible outstation round-trips. Spacious luggage packing and child-friendly smooth driving.",
-    pkgWeddingName: "Wedding & Special Events",
-    pkgWeddingPrice: "Custom Quote",
-    pkgWeddingDetails: "Decorated vehicle options, multiple stop scheduling, and dedicated day availability.",
+    packagesSubtitle: "Professional passenger transport tailored for your travel comfort",
+    pkgAirportName: "Airport Pickup & Drop",
+    pkgAirportDetails: "Safe and reliable airport transportation.",
+    pkgLocalName: "Local City Rides",
+    pkgLocalDetails: "Comfortable rides for daily travel and city visits.",
+    pkgOutstationName: "Outstation Trips",
+    pkgOutstationDetails: "Flexible long-distance travel solutions.",
+    pkgFamilyName: "Family Tours & Holidays",
+    pkgFamilyDetails: "Enjoy memorable journeys with your loved ones.",
+    pkgCorporateName: "Corporate Travel",
+    pkgCorporateDetails: "Professional transportation for business requirements.",
+    pkgWeddingName: "Wedding & Event Travel",
+    pkgWeddingDetails: "Reliable transportation for special occasions.",
+
 
     // Fleet Section
     fleetTitle: "Experience Our Fleet",
@@ -179,16 +179,19 @@ export const translations = {
     btnBookWhatsApp: "వాట్సాప్ ద్వారా బుక్ చేయండి",
     btnCallNow: "కాల్ చేయండి",
     btnInquireNow: "వివరాల కోసం అడగండి",
-    btnGetEstimate: "అంచనా ధర తెలుసుకోండి",
+    btnGetEstimate: "ప్రత్యేక ధర తెలుసుకోండి",
     btnBookPackage: "ప్యాకేజీ బుక్ చేయండి",
+    btnGetFareQuote: "ధర వివరాలు తెలుసుకోండి",
 
     // Common labels
     primaryContact: "ముఖ్య నంబర్",
-    emergencyContact: "అత్యవసర నంబర్",
-    emergencyPlaceholder: "రెండవ అత్యవసర నంబర్ త్వరలో చేర్చబడుతుంది",
+    secondaryContact: "రెండవ నంబర్",
+    emergencyContact: "రెండవ నంబర్",
+    emergencyPlaceholder: "రెండవ నంబర్ వివరాలు",
     ownerLabel: "యజమాని & ఆపరేటర్",
     addressLabel: "చిరునామా",
     addressValue: "నెల్లూరు, ఆంధ్రప్రదేశ్, ఇండియా",
+
 
     // Hero Section
     heroTitle: "ఎస్ కె ట్రావెల్స్",
@@ -229,23 +232,20 @@ export const translations = {
 
     // Packages Section
     packagesTitle: "ప్రసిద్ధ ప్రయాణ ప్యాకేజీలు",
-    packagesSubtitle: "సాధారణ ప్రయాణ మార్గాల కోసం పారదర్శకమైన మరియు బడ్జెట్ అనుకూల ధరలు",
-    pkgStartingFrom: "ప్రారంభ ధర",
-    pkgFlatRate: "ఫ్లాట్ ప్యాకేజీ ధర",
-    pkgPerKm: "కిలోమీటరుకు ధర",
-    pkgCustomRate: "వేడుకను బట్టి ప్రత్యేక ధర",
-    pkgAirportName: "ఎయిర్ పోర్ట్ బదిలీలు",
-    pkgAirportPrice: "₹2,999",
-    pkgAirportDetails: "చెన్నై విమానాశ్రయం నుండి/కు ఫ్లాట్ రేట్ డ్రాప్, క్లీన్ వెహికల్ మరియు టోల్ సపోర్ట్ అందుబాటులో ఉంటాయి.",
-    pkgLocalName: "నెల్లూరు లోకల్ ప్రయాణం",
-    pkgLocalPrice: "₹2,499",
-    pkgLocalDetails: "8 గంటలు లేదా 80 కిలోమీటర్ల వరకు వర్తించే పూర్తి రోజు స్థానిక ప్యాకేజీ.",
-    pkgOutstationName: "ఔట్ స్టేషన్ ప్రయాణాలు",
-    pkgOutstationPrice: "₹13",
-    pkgOutstationDetails: "ఫ్లెక్సిబుల్ అవుట్‌స్టేషన్ రౌండ్-ట్రిప్స్. విశాలమైన లగేజీ ప్యాకింగ్ మరియు సురక్షితమైన డ్రైవింగ్.",
-    pkgWeddingName: "వివాహాలు & ప్రత్యేక ఈవెంట్స్",
-    pkgWeddingPrice: "ప్రత్యేక అంచనా",
-    pkgWeddingDetails: "అలంకరించబడిన వాహనం ఎంపికలు, బహుళ స్టాప్ షెడ్యూలింగ్ మరియు ప్రత్యేక రోజంతా అందుబాటు.",
+    packagesSubtitle: "మీ ప్రయాణ అవసరాలకు తగిన వృత్తిపరమైన రవాణా సేవలు",
+    pkgAirportName: "ఎయిర్ పోర్ట్ పికప్ & డ్రాప్",
+    pkgAirportDetails: "సురక్షితమైన మరియు నమ్మకమైన విమానాశ్రయ రవాణా సేవలు.",
+    pkgLocalName: "స్థానిక నగర ప్రయాణాలు",
+    pkgLocalDetails: "రోజువారీ ప్రయాణాలు మరియు నగర సందర్శనల కోసం సౌకర్యవంతమైన ప్రయాణం.",
+    pkgOutstationName: "ఇతర ఊర్ల ప్రయాణాలు",
+    pkgOutstationDetails: "ఫ్లెక్సిబుల్ సుదూర ప్రయాణాల కోసం ఉత్తమ సేవలు.",
+    pkgFamilyName: "కుటుంబ పర్యటనలు & సెలవులు",
+    pkgFamilyDetails: "మీ ప్రియమైనవారితో కలిసి మరపురాని ప్రయాణాలను ఆస్వాదించండి.",
+    pkgCorporateName: "కార్పొరేట్ ప్రయాణాలు",
+    pkgCorporateDetails: "వ్యాపార అవసరాల కోసం వృత్తిపరమైన రవాణా సేవలు.",
+    pkgWeddingName: "వివాహాలు & ఈవెంట్స్ ప్రయాణాలు",
+    pkgWeddingDetails: "ప్రత్యేక సందర్భాల కోసం నమ్మకమైన రవాణా సదుపాయం.",
+
 
     // Fleet Section
     fleetTitle: "మా లగ్జరీ వాహనం",

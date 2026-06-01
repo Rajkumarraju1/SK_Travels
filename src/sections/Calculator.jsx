@@ -1,20 +1,20 @@
 import React, { useState } from 'react';
 import { useLanguage } from '../context/LanguageContext';
-import { calculatorRates, estimateFare } from '../data/calculatorRates';
-import { Calculator as CalcIcon, Sparkles, MessageCircle } from 'lucide-react';
+import { calculatorRates } from '../data/calculatorRates';
+import { Calculator as CalcIcon, Sparkles, MessageCircle, ArrowRight } from 'lucide-react';
 
 const Calculator = () => {
-  const { t, language } = useLanguage();
+  const { t } = useLanguage();
   const [fromLoc, setFromLoc] = useState('');
   const [toLoc, setToLoc] = useState('');
   const [tripType, setTripType] = useState('outstation'); // outstation, local, airport
-  const [estimate, setEstimate] = useState(null);
+  const [isCalculated, setIsCalculated] = useState(false);
   const [errorMessage, setErrorMessage] = useState('');
 
   const handleCalculate = (e) => {
     e.preventDefault();
     setErrorMessage('');
-    setEstimate(null);
+    setIsCalculated(false);
 
     // Validate inputs
     if (tripType !== 'local' && (!fromLoc.trim() || !toLoc.trim())) {
@@ -22,22 +22,22 @@ const Calculator = () => {
       return;
     }
 
-    const calculatedFare = estimateFare(fromLoc, toLoc, tripType);
-    setEstimate(calculatedFare);
+    setIsCalculated(true);
   };
 
   const handleBookNow = () => {
-    if (!estimate) return;
-
     let messageText = '';
     const whatsappPhone = calculatorRates.config.whatsappPhone;
+    const typeLabel = tripType === 'local' 
+      ? 'Local City Ride' 
+      : tripType === 'airport' 
+        ? 'Airport Transfer' 
+        : 'Outstation Trip';
 
     if (tripType === 'local') {
-      messageText = `Hello SK Travels,\nI would like to book a Local City Ride (8 Hrs / 80 Kms package).\nTrip Details:\n- Date: \n- Passengers: \n- Estimated Budget: ₹${estimate}\nThank you!`;
-    } else if (tripType === 'airport') {
-      messageText = `Hello SK Travels,\nI would like to book an Airport Pickup & Drop.\nTrip Details:\n- Pickup Location: ${fromLoc}\n- Drop Location: ${toLoc}\n- Date & Time: \n- Passengers: \n- Estimated Budget: ₹${estimate}\nThank you!`;
+      messageText = `Hello SK Travels,\nI would like to get a fare quote for my Local City Ride.\nTrip Details:\n- Package: Full Day (8 Hours / 80 Kilometers)\n- Date: \n- Passengers: \nThank you!`;
     } else {
-      messageText = `Hello SK Travels,\nI would like to book an Outstation Trip.\nTrip Details:\n- From: ${fromLoc}\n- To: ${toLoc}\n- Travel Date: \n- Passengers: \n- Estimated Budget: ₹${estimate}\nThank you!`;
+      messageText = `Hello SK Travels,\nI would like to get a fare quote for my ${typeLabel}.\nTrip Details:\n- Pickup Location: ${fromLoc}\n- Drop Location: ${toLoc}\n- Travel Date: \n- Passengers: \nThank you!`;
     }
 
     const url = `https://wa.me/${whatsappPhone}?text=${encodeURIComponent(messageText)}`;
@@ -78,11 +78,11 @@ const Calculator = () => {
                 value={tripType}
                 onChange={(e) => {
                   setTripType(e.target.value);
-                  setEstimate(null);
+                  setIsCalculated(false);
                   setErrorMessage('');
                   if (e.target.value === 'local') {
                     setFromLoc('Nellore Local');
-                    setToLoc('Nellore Area');
+                    setToLoc('Nellore Town');
                   } else {
                     setFromLoc('');
                     setToLoc('');
@@ -110,7 +110,7 @@ const Calculator = () => {
                     value={fromLoc}
                     onChange={(e) => {
                       setFromLoc(e.target.value);
-                      setEstimate(null);
+                      setIsCalculated(false);
                     }}
                     placeholder={t('calcFromPlaceholder')}
                     className="w-full bg-[#151515] border border-white/10 rounded-xl px-4 py-3.5 text-xs text-white focus:outline-none focus:border-[#D4AF37]/50 placeholder-gray-600 transition-colors"
@@ -128,7 +128,7 @@ const Calculator = () => {
                     value={toLoc}
                     onChange={(e) => {
                       setToLoc(e.target.value);
-                      setEstimate(null);
+                      setIsCalculated(false);
                     }}
                     placeholder={t('calcToPlaceholder')}
                     className="w-full bg-[#151515] border border-white/10 rounded-xl px-4 py-3.5 text-xs text-white focus:outline-none focus:border-[#D4AF37]/50 placeholder-gray-600 transition-colors"
@@ -148,30 +148,35 @@ const Calculator = () => {
             <div className="md:col-span-2 flex items-center justify-center mt-2">
               <button
                 type="submit"
-                className="w-full sm:w-auto px-8 py-3.5 rounded-xl border border-[#D4AF37]/40 text-[#D4AF37] font-sans text-xs font-extrabold uppercase tracking-wider bg-[#D4AF37]/5 hover:bg-[#D4AF37] hover:text-black active:scale-98 transition-all duration-300"
+                className="w-full sm:w-auto px-8 py-3.5 rounded-xl border border-[#D4AF37]/45 text-[#D4AF37] font-sans text-xs font-extrabold uppercase tracking-wider bg-[#D4AF37]/5 hover:bg-[#D4AF37] hover:text-black active:scale-98 transition-all duration-300"
               >
                 {t('btnGetEstimate')}
               </button>
             </div>
           </form>
 
-          {/* Calculated Output Frame */}
-          {estimate && (
-            <div className="mt-8 pt-8 border-t border-white/5 flex flex-col items-center justify-center text-center gap-4 animate-[fadeIn_0.5s_ease-out]">
-              <div className="flex items-center gap-1 text-[10px] font-black uppercase tracking-widest text-[#D4AF37]">
+          {/* Inquiry Redirection Frame */}
+          {isCalculated && (
+            <div className="mt-8 pt-8 border-t border-white/5 flex flex-col items-center justify-center text-center gap-5 animate-[fadeIn_0.5s_ease-out]">
+              <div className="flex items-center gap-1.5 text-[10px] font-black uppercase tracking-widest text-[#D4AF37]">
                 <Sparkles className="w-3.5 h-3.5 animate-spin" />
-                <span>{t('calcEstimateResult')}</span>
+                <span>Quote Request Ready</span>
               </div>
-              <div className="flex flex-col">
-                <span className="font-serif font-black text-4xl sm:text-5xl text-white leading-none">
-                  ₹{estimate}
+              
+              {/* Route Summary */}
+              <div className="flex flex-col sm:flex-row items-center gap-2 sm:gap-4 px-6 py-3 rounded-xl bg-white/[0.02] border border-white/5 text-xs font-semibold text-gray-300 shadow-inner">
+                <span>{fromLoc}</span>
+                <ArrowRight className="w-3.5 h-3.5 text-[#D4AF37] hidden sm:block" />
+                <span>{toLoc}</span>
+                <span className="text-[10px] bg-[#D4AF37]/10 text-[#D4AF37] px-2 py-0.5 rounded uppercase pl-1.5 pr-1.5 font-bold">
+                  {tripType === 'local' ? 'Local' : tripType === 'airport' ? 'Airport' : 'Outstation'}
                 </span>
-                {tripType === 'outstation' && (
-                  <span className="text-[10px] text-gray-500 font-semibold uppercase mt-1">
-                    Based on Outstation Round-Trip Estimates
-                  </span>
-                )}
               </div>
+
+              {/* Inquiry Explanation */}
+              <p className="font-sans text-xs text-gray-400 max-w-md leading-relaxed font-medium">
+                Pralayakaveri Sravan Kumar will provide a custom budget estimate based on exact highway tolls, interstate permit fees, and specific timings.
+              </p>
 
               {/* Book WhatsApp with parameters */}
               <button
@@ -179,11 +184,11 @@ const Calculator = () => {
                 className="flex items-center justify-center gap-2 px-8 py-4 rounded-xl bg-gradient-to-r from-[#D4AF37] to-[#AA7C11] text-black font-sans text-xs font-black uppercase tracking-wider shadow-[0_5px_20px_rgba(212,175,55,0.25)] hover:scale-103 active:scale-100 transition-all duration-300"
               >
                 <MessageCircle className="w-4 h-4" fill="currentColor" />
-                <span>Book This Estimated Trip via WhatsApp</span>
+                <span>Get Fare Quote on WhatsApp</span>
               </button>
 
               {/* Calculator disclaimer */}
-              <p className="font-sans text-[10px] text-gray-600 max-w-lg leading-relaxed mt-2 italic">
+              <p className="font-sans text-[10px] text-gray-600 max-w-lg leading-relaxed mt-1 italic">
                 {t('calcDisclaimer')}
               </p>
             </div>

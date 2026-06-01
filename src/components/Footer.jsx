@@ -7,6 +7,7 @@ import { calculatorRates } from '../data/calculatorRates';
 const Footer = () => {
   const { t } = useLanguage();
   const phone = calculatorRates.config.primaryPhone;
+  const secondaryPhone = calculatorRates.config.secondaryPhone;
 
   const quickLinks = [
     { id: 'hero', labelKey: 'navHome' },
@@ -117,11 +118,22 @@ const Footer = () => {
                   <span className="text-gray-500 font-medium">Nellore, Andhra Pradesh, India</span>
                 </div>
               </li>
-              <li className="flex items-center gap-3">
-                <Phone className="w-4 h-4 text-[#D4AF37] shrink-0" />
-                <a href={`tel:${phone}`} className="hover:text-white font-bold tracking-wider text-sm text-gray-300">
-                  +91 8309560579
-                </a>
+              <li className="flex items-start gap-3">
+                <Phone className="w-4 h-4 text-[#D4AF37] shrink-0 mt-0.5" />
+                <div className="flex flex-col gap-2">
+                  <div className="flex flex-col gap-0.5">
+                    <span className="text-[8px] uppercase tracking-wider text-gray-600 font-bold">Primary</span>
+                    <a href={`tel:${phone}`} className="hover:text-white font-bold tracking-wider text-xs text-gray-300">
+                      +91 8309560579
+                    </a>
+                  </div>
+                  <div className="flex flex-col gap-0.5">
+                    <span className="text-[8px] uppercase tracking-wider text-gray-600 font-bold">Secondary</span>
+                    <a href={`tel:${secondaryPhone}`} className="hover:text-white font-bold tracking-wider text-xs text-gray-300">
+                      +91 8096223635
+                    </a>
+                  </div>
+                </div>
               </li>
               <li className="flex items-start gap-3">
                 <Mail className="w-4 h-4 text-[#D4AF37] shrink-0 mt-0.5" />
