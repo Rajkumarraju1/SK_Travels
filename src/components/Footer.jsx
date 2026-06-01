@@ -139,9 +139,12 @@ const Footer = () => {
                 <Mail className="w-4 h-4 text-[#D4AF37] shrink-0 mt-0.5" />
                 <div className="flex flex-col gap-0.5">
                   <span className="text-gray-500 font-medium">For details and schedules:</span>
-                  <span className="text-white font-semibold">sravanpralayakaveri@gmail.com</span>
+                  <a href="mailto:sravankumar766481@gmail.com" className="text-white font-semibold hover:text-[#D4AF37] transition-colors">
+                    sravankumar766481@gmail.com
+                  </a>
                 </div>
               </li>
+
             </ul>
           </div>
         </div>
